@@ -1,0 +1,25 @@
+services:
+  dozzle-agent:
+    container_name: dozzle_agent
+    environment:
+      - DOZZLE_HOSTNAME=LXC Docker Apps
+    image: amir20/dozzle:latest
+    command: agent
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    ports:
+      - 7007:7007
+  
+  beszel-agent:
+    container_name: beszel_agent
+    image: henrygd/beszel-agent
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./beszel_agent_data:/var/lib/beszel-agent
+    environment:
+      - LISTEN=45876
+      - KEY=${BESZEL_AGENT_KEY}
+      - TOKEN=${BESZEL_TOKEN}
+      - HUB_URL=${BESZEL_HUB_URL}:${BESZEL_HUB_PORT}
